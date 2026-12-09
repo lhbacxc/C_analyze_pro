@@ -41,7 +41,9 @@
 报告视觉方案的试验场，与 `skill/` 解耦：`prep.py` 把 `examples/analysis.sample.json`
 归一化成共用数据，每套模板一个 `v*.py`（`build(d) -> 完整 HTML`），`build.py` 汇总出口。
 历史方案 A 极简浅色 / B 工程终端 / C 三栏工作台 / D 编辑排版；**当前主推 E**
-（`v5_studio.py`：C 的分栏结构 + D 的环形图 + 暖纸色 + 放大字号）。
+（`v5_studio.py`：C 的分栏结构 + D 的环形图 + 暖纸色 + 放大字号）。**E 已经接回
+`skill/scripts/ui.py` / `theme.py`**，技能出报告用的就是这套版式；`design_lab/` 之后只当
+试验场——改完某个 `v*.py` 想上线，才动 `ui.py` / `theme.py`。
 
 - 出稿：`cd design_lab && python build.py` → `out/*.html` 与对比页 `out/index.html`
 - 截图：`python shots.py v5_studio.html <tag>`（固定 5 个角度：1512 总览 / 1512 详情 /
