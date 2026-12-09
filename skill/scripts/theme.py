@@ -1,5 +1,11 @@
 # -*- coding: utf-8 -*-
-"""报告样式与前端脚本（深色主题）。"""
+"""报告样式与前端脚本（深色主题）。
+
+两个运行形态共用同一套 HTML：
+  live    由 server.py 提供，helper 为空（相对路径调 /api/*）
+  static  由 build_report.py 生成的本地副本；若关联了正在运行的服务，
+          helper 为 http://127.0.0.1:<port>，按钮同样可点；否则按钮置灰并说明原因。
+"""
 
 CSS = r"""
 :root{
@@ -92,22 +98,58 @@ ol.prio li b{color:var(--tx)}
 details.item{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
   border-radius:13px;margin-bottom:10px;overflow:hidden}
 details.item > summary{cursor:pointer;padding:14px 18px;display:flex;align-items:center;gap:12px;
-  list-style:none;user-select:none}
+  list-style:none}
 details.item > summary::-webkit-details-marker{display:none}
 details.item > summary:hover{background:rgba(76,141,255,.04)}
 .sum-main{flex:1;min-width:0}
 .sum-title{font-weight:640;font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .sum-path{font-family:var(--mono);font-size:11px;color:var(--tx3);margin-top:3px;word-break:break-all}
 .sum-size{font-variant-numeric:tabular-nums;font-weight:700;font-size:14px;white-space:nowrap}
+.sum-right{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:0 0 auto}
+.sum-right .btn-copy{margin-right:-3px}
+.pathline{display:flex;align-items:center;gap:8px;margin-top:3px;min-width:0}
+.pathline .sum-path{margin-top:0;flex:1;min-width:0}
 .chev{color:var(--tx3);font-size:11px;transition:transform .18s}
 details[open] .chev{transform:rotate(90deg)}
 .body{padding:2px 18px 18px;border-top:1px solid rgba(36,48,64,.8);margin-top:2px}
 .body p{margin:10px 0;color:var(--tx2);font-size:13px}
 .body .kv{display:flex;gap:8px;font-size:12.5px;color:var(--tx2);margin:7px 0}
-.body .kv .k{color:var(--tx3);flex:0 0 74px}
+.body .kv .k{color:var(--tx3);flex:0 0 auto;min-width:74px;white-space:nowrap}
 .note{background:rgba(227,160,8,.07);border:1px solid rgba(227,160,8,.22);border-radius:8px;
   padding:9px 12px;font-size:12.5px;color:#e8c07d;margin:10px 0}
 .note.info{background:var(--blue-bg);border-color:rgba(76,141,255,.22);color:#a8c4ff}
+.note.bad{background:rgba(248,81,73,.07);border-color:rgba(248,81,73,.22);color:#ffa9a3}
+
+/* 可复制的路径 */
+.sel{user-select:text;-webkit-user-select:text;cursor:text}
+.sel::selection,.sel *::selection{background:rgba(76,141,255,.42);color:#fff}
+.pathtxt{font-family:var(--mono);font-size:11.5px;color:#b9c8d8;background:#0a0f15;
+  border:1px solid var(--line);border-radius:6px;padding:2px 7px;word-break:break-all;
+  display:inline-block;max-width:100%}
+.btn-copy{font-family:inherit;font-size:10.5px;line-height:1;background:var(--card2);color:var(--tx3);
+  border:1px solid var(--line2);border-radius:5px;padding:3px 6px;cursor:pointer;white-space:nowrap}
+.btn-copy:hover{color:var(--tx);border-color:var(--blue)}
+.pathlist{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
+.pathlist li{display:flex;align-items:flex-start;gap:8px;font-size:11.5px;color:var(--tx3)}
+.pathlist li span.p{font-family:var(--mono);color:#b9c8d8;word-break:break-all;flex:1;
+  user-select:text;-webkit-user-select:text;cursor:text}
+.pathlist li .btn-copy{margin-top:1px}
+
+/* 内部构成（下探结果） */
+.brk{margin:10px 0 4px;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.brk .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 11px;
+  background:#101822;font-size:11.5px;color:var(--tx3);letter-spacing:.02em}
+.brk ul{list-style:none;margin:0;padding:4px 0}
+.brk li{display:flex;align-items:center;gap:9px;padding:5px 11px;font-size:12px;color:var(--tx2)}
+.brk li:nth-child(odd){background:rgba(255,255,255,.012)}
+.brk li .nm{flex:1;min-width:0;font-family:var(--mono);font-size:11.5px;color:#c3d0de;
+  word-break:break-all;user-select:text;-webkit-user-select:text;cursor:text}
+.brk li.l2{padding-left:26px}
+.brk li.l2 .nm{color:var(--tx3)}
+.brk li .sz{font-variant-numeric:tabular-nums;font-weight:650;font-size:11.5px;white-space:nowrap}
+.brk li .kdot{width:6px;height:6px;border-radius:50%;background:var(--line2);flex:0 0 6px}
+.brk li .kdot.dir{background:var(--blue)}
+
 code.cmd{display:block;position:relative;font-family:var(--mono);font-size:12px;color:#c9d6e4;
   background:#0a0f15;border:1px solid var(--line);border-radius:8px;padding:10px 96px 10px 12px;
   white-space:pre-wrap;word-break:break-all;margin:8px 0}
@@ -122,13 +164,20 @@ button.act.g{background:rgba(63,185,80,.14);border-color:rgba(63,185,80,.4);colo
 button.act.g:hover{background:rgba(63,185,80,.24)}
 button.act.r{background:rgba(248,81,73,.1);border-color:rgba(248,81,73,.35);color:#ff8b84}
 button.act.r:hover{background:rgba(248,81,73,.2)}
-button.act:disabled{opacity:.45;cursor:not-allowed}
+button.act:disabled{opacity:.5;cursor:not-allowed;border-style:dashed}
+button.act:disabled:hover{border-color:var(--line2);color:var(--tx2)}
+button.act.off{opacity:.55;border-style:dashed;background:transparent;color:var(--tx3);cursor:help}
+button.act.off:hover{border-color:var(--line2);color:var(--tx2);background:transparent}
 ul.steps{margin:8px 0 0;padding-left:20px;color:var(--tx2);font-size:13px}
-ul.steps li{margin:5px 0}
+ul.steps li{margin:5px 0;user-select:text;-webkit-user-select:text}
 .tip{font-size:12px;color:var(--tx3);margin-top:10px}
 .longterm{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
 .longterm div{font-size:13px;color:var(--tx2);padding-left:22px;position:relative}
 .longterm div:before{content:"›";position:absolute;left:6px;color:var(--blue);font-weight:700}
+.banner{display:flex;align-items:center;gap:10px;font-size:12.5px;border-radius:10px;padding:10px 14px;
+  margin:0 0 16px;border:1px solid var(--line)}
+.banner.ok{background:rgba(63,185,80,.08);border-color:rgba(63,185,80,.28);color:#8fe39c}
+.banner.warn{background:rgba(227,160,8,.08);border-color:rgba(227,160,8,.28);color:#e8c07d}
 footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--tx3);font-size:11.5px}
 #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);opacity:0;
   background:#1b2530;border:1px solid var(--line2);border-radius:10px;padding:11px 20px;font-size:13px;
@@ -144,40 +193,109 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:v
 
 JS = r"""
 const TOKEN = "__TOKEN__";
+const HELPER = "__HELPER__";          // "" = 同源（服务模式）；否则为 http://127.0.0.1:<port>
+function api(ep){
+  return (HELPER || '') + ep;
+}
 function toast(msg, bad){
   const t = document.getElementById('toast');
   t.textContent = msg; t.style.borderColor = bad ? '#f85149' : '#2e3d4f';
   t.classList.add('show'); clearTimeout(window.__tt);
   window.__tt = setTimeout(()=>t.classList.remove('show'), 3600);
 }
+function copyText(txt, btn){
+  const done = () => {
+    if(!btn) { toast('已复制：' + (txt.length>60 ? txt.slice(0,60)+'…' : txt)); return; }
+    const o = btn.textContent; btn.textContent = '已复制';
+    clearTimeout(btn.__t); btn.__t = setTimeout(()=>btn.textContent=o, 1200);
+  };
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position='fixed'; ta.style.left='-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); }
+    catch(e){ toast('复制失败，请手动选中文本复制', true); }
+    document.body.removeChild(ta);
+  };
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(txt).then(done).catch(fallback);
+  } else { fallback(); }
+  return false;
+}
+function copyPath(btn, p){ copyText(p, btn); return false; }
+function copyCmd(btn){
+  const txt = btn.parentElement.querySelector('.txt').textContent;
+  copyText(txt, btn);
+}
 async function post(ep, body){
-  const r = await fetch(ep, {method:'POST',
-    headers:{'Content-Type':'application/json','X-Token':TOKEN},
-    body: JSON.stringify(body)});
+  let r;
+  try{
+    r = await fetch(api(ep), {method:'POST',
+      headers:{'Content-Type':'application/json','X-Token':TOKEN},
+      body: JSON.stringify(body)});
+  }catch(e){
+    throw new Error('本地服务未运行（' + (HELPER||'同源服务') + '）——双击目录里的「启动报告.cmd」拉起服务后重试');
+  }
   let j = {};
   try { j = await r.json(); } catch(e){}
   if(!r.ok || j.ok === false) throw new Error(j.error || ('HTTP '+r.status));
   return j;
 }
-async function act(kind, paths, label){
+async function act(kind, paths, label, btn){
   if(!Array.isArray(paths)) paths = [paths];
+  if(!paths.length){ toast('这张卡没有已验证的安全路径，请按步骤手动处理', true); return; }
   let tip = '';
   if(kind==='trash') tip = '移入回收站（可还原）：\n\n' + paths.join('\n') + '\n\n继续？';
   if(kind==='rm') tip = '⚠️ 直接删除、不可恢复：\n\n' + paths.join('\n') + '\n\n确定继续？';
   if(!confirm(tip)) return;
+  if(btn) btn.disabled = true;
   try{
     const j = await post('/api/'+kind, {paths});
     toast((label||'') + ' 完成：' + (j.count||paths.length) + ' 项' + (j.freed? '，释放 '+j.freed : ''));
   }catch(e){ toast('失败：'+e.message, true); }
+  finally { if(btn) btn.disabled = false; }
 }
-async function openPath(p){
+async function openPath(p, btn){
+  if(btn) btn.disabled = true;
   try{ await post('/api/open', {paths:[p]}); toast('已在资源管理器中打开'); }
   catch(e){ toast('打开失败：'+e.message, true); }
+  finally { if(btn) btn.disabled = false; }
 }
-function copyCmd(btn){
-  const txt = btn.parentElement.querySelector('.txt').textContent;
-  navigator.clipboard.writeText(txt).then(()=>{
-    const o = btn.textContent; btn.textContent='已复制'; setTimeout(()=>btn.textContent=o, 1200);
-  });
-}
+/* 统一委托：复制 / 三个操作按钮 / 「选字时不折叠卡片」 */
+document.addEventListener('click', function(ev){
+  const pick = (sel) => ev.target.closest ? ev.target.closest(sel) : null;
+  const cp = pick('[data-copy]');
+  if(cp){ ev.preventDefault(); copyText(cp.getAttribute('data-copy'), cp); return; }
+  const b = pick('button.act');
+  if(b){
+    ev.preventDefault();
+    if(b.dataset.why){ toast(b.dataset.why, true); return; }
+    if(b.dataset.act){
+      let ps = [];
+      try { ps = JSON.parse(b.dataset.paths || '[]'); } catch(e){}
+      act(b.dataset.act, ps, b.dataset.label, b);
+    } else if(b.dataset.open){
+      let ps = [];
+      try { ps = JSON.parse(b.dataset.open || '[]'); } catch(e){}
+      openPath(ps[0], b);
+    }
+    return;
+  }
+  const sum = pick('summary');
+  if(!sum) return;
+  if(pick('.chev') || pick('.sum-size')){
+    const s = window.getSelection && window.getSelection();
+    if(s) s.removeAllRanges();
+    return;
+  }
+  const sel = window.getSelection ? String(window.getSelection()) : '';
+  if(sel && sel.trim()){ ev.preventDefault(); }
+}, true);
 """
+
+
+def render_js(token, helper):
+    """把 token / helper 注入脚本（JSON 编码，避免引号与转义问题）。"""
+    import json
+    inner = lambda v: json.dumps(v or "")[1:-1]
+    return JS.replace("__TOKEN__", inner(token)).replace("__HELPER__", inner(helper))

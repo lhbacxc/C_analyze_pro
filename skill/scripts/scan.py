@@ -2,10 +2,16 @@
 """只读存储扫描器。全程只读取元信息与统计大小，不做任何写/删操作。
 
 用法:
-    python scan.py <输出JSON路径> [--min-mb 50]
+    python scan.py <输出JSON路径> [--min-mb 50] [--admin|--no-admin] [--log 日志路径]
+
+    --admin     以管理员身份重跑（UAC）。提权成功后 C:\\Windows、ProgramData 下的
+                目录才读得到，体积才准；用户取消提权会自动降级为普通权限继续跑。
+                默认口径就是管理员（skill 要求开工前跟用户确认一次）。
+    --no-admin  用户明确要求普通权限时使用，跳过 UAC。
 
 输出结构:
     system: os / platform / hostname / user / home / disk_name / disks / main_disk
+            / elevated（是否管理员）/ denied_total（无权限读取的条目数）
     groups: 各扫描组的子目录列表（已按体积降序、过滤小项、标记 denied）
 """
 import ctypes
@@ -16,6 +22,9 @@ import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import winutil  # noqa: E402
+
 FILE_ATTRIBUTE_REPARSE_POINT = 0x400
 WINDOWS = sys.platform == "win32"
 MACOS = sys.platform == "darwin"
@@ -24,11 +33,7 @@ MIN_SIZE = 50 * 1024 * 1024
 
 
 def reconfigure_stdout():
-    for stream in (sys.stdout, sys.stderr):
-        try:
-            stream.reconfigure(encoding="utf-8")
-        except Exception:
-            pass
+    winutil.init_stdio()
 
 
 # ---------------------------------------------------------------- 大小统计
@@ -217,9 +222,29 @@ def main():
         min_size = int(float(args[i + 1]) * 1024 * 1024)
         del args[i:i + 2]
     if not args:
-        print("usage: python scan.py <out.json> [--min-mb 50]")
+        print("usage: python scan.py <out.json> [--min-mb 50] [--admin]")
         return 2
-    out_path = args[0]
+    want_admin = "--admin" in args
+    user_no_admin = "--no-admin" in args
+    args = [a for a in args if a not in ("--admin", "--no-admin")]
+    out_path = args[0] if args else ""
+    if not out_path:
+        print("usage: python scan.py <out.json> [--min-mb 50] [--admin|--no-admin]")
+        return 2
+
+    if user_no_admin:
+        print("[admin] 用户指定普通权限：跳过提权（系统目录读不到，报告会标注未计入）。",
+              flush=True)
+    elif not want_admin:
+        print("[hint] 未指定权限：默认应按管理员跑（--admin）；本次为普通权限。", flush=True)
+
+    # 提权：默认应带 --admin；提权失败则降级继续，并在产物里记录 elevated=false
+    rc = winutil.ensure_admin(os.path.abspath(__file__),
+                              (sys.argv[1:] if want_admin and not user_no_admin else []),
+                              log=os.path.abspath(out_path) + ".admin.log",
+                              label="扫描")
+    if rc is not None:
+        return rc
 
     home = os.path.expanduser("~")
     if WINDOWS:
@@ -262,6 +287,10 @@ def main():
         hostname = socket.gethostname()
     except Exception:
         hostname = ""
+    denied_total = 0
+    for items_ in groups.values():
+        for c in items_:
+            denied_total += int(c.get("denied") or 0)
     result = {
         "system": {
             "os": os_name, "platform": sys.platform,
@@ -271,12 +300,15 @@ def main():
             "disk_name": (main_disk.get("mount") or "/").rstrip("\\/") or "/",
             "disks": disks, "main_disk": main_disk,
             "min_size_bytes": min_size,
+            "elevated": winutil.is_admin(),
+            "denied_total": denied_total,
         },
         "groups": groups,
     }
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=1)
-    sys.stderr.write("done -> %s\n" % out_path)
+    sys.stderr.write("done -> %s（管理员：%s，无权限条目 %d）\n"
+                     % (out_path, "是" if winutil.is_admin() else "否", denied_total))
     return 0
 
 

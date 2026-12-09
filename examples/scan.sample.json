@@ -11,88 +11,90 @@
     "mount": "C:\\",
     "name": "C:\\",
     "total": 322138271744,
-    "free": 87506010112,
-    "used": 234632261632
+    "free": 94704013312,
+    "used": 227434258432
    },
    {
     "mount": "D:\\",
     "name": "新加卷",
     "total": 701003460608,
-    "free": 337469710336,
-    "used": 363533750272
+    "free": 306356666368,
+    "used": 394646794240
    },
    {
     "mount": "E:\\",
     "name": "Backup",
     "total": 2000396832768,
-    "free": 1271964487680,
-    "used": 728432345088
+    "free": 1273440722944,
+    "used": 726956109824
    },
    {
     "mount": "F:\\",
     "name": "林海",
     "total": 61989711872,
-    "free": 35056500736,
-    "used": 26933211136
+    "free": 35042226176,
+    "used": 26947485696
    }
   ],
   "main_disk": {
    "mount": "C:\\",
    "name": "C:\\",
    "total": 322138271744,
-   "free": 87506010112,
-   "used": 234632261632
+   "free": 94704013312,
+   "used": 227434258432
   },
-  "min_size_bytes": 52428800
+  "min_size_bytes": 52428800,
+  "elevated": false,
+  "denied_total": 656
  },
  "groups": {
   "user_profile": [
    {
     "name": "AppData",
     "path": "C:\\Users\\lhbac\\AppData",
-    "size": 78098448760,
-    "denied": 4,
-    "kind": "dir"
-   },
-   {
-    "name": ".android",
-    "path": "C:\\Users\\lhbac\\.android",
-    "size": 11953581942,
-    "denied": 0,
-    "kind": "dir"
-   },
-   {
-    "name": ".trae-cn",
-    "path": "C:\\Users\\lhbac\\.trae-cn",
-    "size": 2054574369,
-    "denied": 0,
+    "size": 64268051440,
+    "denied": 8,
     "kind": "dir"
    },
    {
     "name": ".codex",
     "path": "C:\\Users\\lhbac\\.codex",
-    "size": 1958703311,
+    "size": 2805627678,
     "denied": 0,
     "kind": "dir"
    },
    {
     "name": ".cache",
     "path": "C:\\Users\\lhbac\\.cache",
-    "size": 1928047957,
+    "size": 2648948622,
+    "denied": 0,
+    "kind": "dir"
+   },
+   {
+    "name": ".trae-cn",
+    "path": "C:\\Users\\lhbac\\.trae-cn",
+    "size": 2088354088,
     "denied": 0,
     "kind": "dir"
    },
    {
     "name": ".workbuddy",
     "path": "C:\\Users\\lhbac\\.workbuddy",
-    "size": 1457314617,
+    "size": 1270220963,
+    "denied": 0,
+    "kind": "dir"
+   },
+   {
+    "name": ".codex-session-delete",
+    "path": "C:\\Users\\lhbac\\.codex-session-delete",
+    "size": 880490453,
     "denied": 0,
     "kind": "dir"
    },
    {
     "name": ".ccgui",
     "path": "C:\\Users\\lhbac\\.ccgui",
-    "size": 714663815,
+    "size": 714681356,
     "denied": 0,
     "kind": "dir"
    },
@@ -104,6 +106,13 @@
     "kind": "dir"
    },
    {
+    "name": ".nuget",
+    "path": "C:\\Users\\lhbac\\.nuget",
+    "size": 423827409,
+    "denied": 0,
+    "kind": "dir"
+   },
+   {
     "name": ".cherrystudio",
     "path": "C:\\Users\\lhbac\\.cherrystudio",
     "size": 315812474,
@@ -111,16 +120,23 @@
     "kind": "dir"
    },
    {
-    "name": ".codex-session-delete",
-    "path": "C:\\Users\\lhbac\\.codex-session-delete",
-    "size": 294091220,
+    "name": ".editaplot",
+    "path": "C:\\Users\\lhbac\\.editaplot",
+    "size": 244622960,
     "denied": 0,
     "kind": "dir"
    },
    {
     "name": ".cc-switch",
     "path": "C:\\Users\\lhbac\\.cc-switch",
-    "size": 109173566,
+    "size": 155387175,
+    "denied": 0,
+    "kind": "dir"
+   },
+   {
+    "name": ".cpolar",
+    "path": "C:\\Users\\lhbac\\.cpolar",
+    "size": 98092633,
     "denied": 0,
     "kind": "dir"
    },
@@ -137,70 +153,70 @@
     "size": 54914224,
     "denied": 0,
     "kind": "dir"
+   },
+   {
+    "name": ".claude",
+    "path": "C:\\Users\\lhbac\\.claude",
+    "size": 53806459,
+    "denied": 0,
+    "kind": "dir"
    }
   ],
   "appdata_local": [
    {
-    "name": "uv",
-    "path": "C:\\Users\\lhbac\\AppData\\Local\\uv",
-    "size": 14167156704,
-    "denied": 0,
-    "kind": "dir"
-   },
-   {
     "name": "Microsoft",
     "path": "C:\\Users\\lhbac\\AppData\\Local\\Microsoft",
-    "size": 12096712408,
+    "size": 15410837977,
     "denied": 0,
     "kind": "dir"
    },
    {
     "name": "Google",
     "path": "C:\\Users\\lhbac\\AppData\\Local\\Google",
-    "size": 8756541186,
-    "denied": 0,
-    "kind": "dir"
-   },
-   {
-    "name": "npm-cache",
-    "path": "C:\\Users\\lhbac\\AppData\\Local\\npm-cache",
-    "size": 3988092437,
+    "size": 4628086546,
     "denied": 0,
     "kind": "dir"
    },
    {
     "name": "JianyingPro",
     "path": "C:\\Users\\lhbac\\AppData\\Local\\JianyingPro",
-    "size": 2534403078,
+    "size": 2362067606,
     "denied": 0,
     "kind": "dir"
    },
    {
     "name": "NVIDIA",
     "path": "C:\\Users\\lhbac\\AppData\\Local\\NVIDIA",
-    "size": 2190482310,
+    "size": 2194330808,
     "denied": 0,
     "kind": "dir"
    },
    {
     "name": "OpenAI",
     "path": "C:\\Users\\lhbac\\AppData\\Local\\OpenAI",
-    "size": 1881589302,
+    "size": 2114386198,
     "denied": 0,
     "kind": "dir"
    },
    {
     "name": "ima.copilot",
     "path": "C:\\Users\\lhbac\\AppData\\Local\\ima.copilot",
-    "size": 1629809132,
+    "size": 2029227273,
     "denied": 0,
     "kind": "dir"
    },
    {
-    "name": "Temp",
-    "path": "C:\\Users\\lhbac\\AppData\\Local\\Temp",
-    "size": 1375021788,
-    "denied": 3,
+    "name": "Packages",
+    "path": "C:\\Users\\lhbac\\AppData\\Local\\Packages",
+    "size": 1745597630,
+    "denied": 0,
+    "kind": "dir"
+   },
+   {
+    "name": "Claude-3p",
+    "path": "C:\\Users\\lhbac\\AppData\\Local\\Claude-3p",
+    "size": 908447289,
+    "denied": 0,
     "kind": "dir"
    },
    {
@@ -213,14 +229,14 @@
    {
     "name": "Pub",
     "path": "C:\\Users\\lhbac\\AppData\\Local\\Pub",
-    "size": 890978156,
+    "size": 891104493,
     "denied": 0,
     "kind": "dir"
    },
    {
-    "name": "Packages",
-    "path": "C:\\Users\\lhbac\\AppData\\Local\\Packages",
-    "size": 847998127,
+    "name": "Claude-Data",
+    "path": "C:\\Users\\lhbac\\AppData\\Local\\Claude-Data",
+    "size": 644399661,
     "denied": 0,
     "kind": "dir"
    },
@@ -246,6 +262,20 @@
     "kind": "dir"
    },
    {
+    "name": "Steam",
+    "path": "C:\\Users\\lhbac\\AppData\\Local\\Steam",
+    "size": 588502342,
+    "denied": 0,
+    "kind": "dir"
+   },
+   {
+    "name": "pip",
+    "path": "C:\\Users\\lhbac\\AppData\\Local\\pip",
+    "size": 582105197,
+    "denied": 0,
+    "kind": "dir"
+   },
+   {
     "name": "perfectworldarena-updater",
     "path": "C:\\Users\\lhbac\\AppData\\Local\\perfectworldarena-updater",
     "size": 562097883,
@@ -253,37 +283,16 @@
     "kind": "dir"
    },
    {
-    "name": "Claude-3p",
-    "path": "C:\\Users\\lhbac\\AppData\\Local\\Claude-3p",
-    "size": 535499332,
-    "denied": 0,
-    "kind": "dir"
-   },
-   {
-    "name": "Steam",
-    "path": "C:\\Users\\lhbac\\AppData\\Local\\Steam",
-    "size": 528338927,
-    "denied": 0,
-    "kind": "dir"
-   },
-   {
     "name": "folia-major-updater",
     "path": "C:\\Users\\lhbac\\AppData\\Local\\folia-major-updater",
-    "size": 498493152,
-    "denied": 0,
-    "kind": "dir"
-   },
-   {
-    "name": "pip",
-    "path": "C:\\Users\\lhbac\\AppData\\Local\\pip",
-    "size": 464492721,
+    "size": 529050852,
     "denied": 0,
     "kind": "dir"
    },
    {
     "name": "@genieworkbuddy-desktop-updater",
     "path": "C:\\Users\\lhbac\\AppData\\Local\\@genieworkbuddy-desktop-updater",
-    "size": 450174440,
+    "size": 469113712,
     "denied": 0,
     "kind": "dir"
    },
@@ -304,7 +313,7 @@
    {
     "name": "obsidian-updater",
     "path": "C:\\Users\\lhbac\\AppData\\Local\\obsidian-updater",
-    "size": 341331008,
+    "size": 339406872,
     "denied": 0,
     "kind": "dir"
    },
@@ -318,7 +327,7 @@
    {
     "name": ".dartServer",
     "path": "C:\\Users\\lhbac\\AppData\\Local\\.dartServer",
-    "size": 180808250,
+    "size": 189005005,
     "denied": 0,
     "kind": "dir"
    },
@@ -330,16 +339,16 @@
     "kind": "dir"
    },
    {
-    "name": "siyuan-updater",
-    "path": "C:\\Users\\lhbac\\AppData\\Local\\siyuan-updater",
-    "size": 171201320,
-    "denied": 0,
+    "name": "Temp",
+    "path": "C:\\Users\\lhbac\\AppData\\Local\\Temp",
+    "size": 175168697,
+    "denied": 7,
     "kind": "dir"
    },
    {
-    "name": "NVIDIA Corporation",
-    "path": "C:\\Users\\lhbac\\AppData\\Local\\NVIDIA Corporation",
-    "size": 156786114,
+    "name": "siyuan-updater",
+    "path": "C:\\Users\\lhbac\\AppData\\Local\\siyuan-updater",
+    "size": 171201320,
     "denied": 0,
     "kind": "dir"
    },
@@ -358,6 +367,13 @@
     "kind": "dir"
    },
    {
+    "name": "NVIDIA Corporation",
+    "path": "C:\\Users\\lhbac\\AppData\\Local\\NVIDIA Corporation",
+    "size": 144369210,
+    "denied": 0,
+    "kind": "dir"
+   },
+   {
     "name": "easy-fish-updater",
     "path": "C:\\Users\\lhbac\\AppData\\Local\\easy-fish-updater",
     "size": 132707341,
@@ -368,6 +384,13 @@
     "name": "Epic Games",
     "path": "C:\\Users\\lhbac\\AppData\\Local\\Epic Games",
     "size": 131720792,
+    "denied": 0,
+    "kind": "dir"
+   },
+   {
+    "name": "com.pofl.fanqienoveldownloader",
+    "path": "C:\\Users\\lhbac\\AppData\\Local\\com.pofl.fanqienoveldownloader",
+    "size": 130180296,
     "denied": 0,
     "kind": "dir"
    },
@@ -393,6 +416,13 @@
     "kind": "dir"
    },
    {
+    "name": "com.bigpizzav3.codexplusplus",
+    "path": "C:\\Users\\lhbac\\AppData\\Local\\com.bigpizzav3.codexplusplus",
+    "size": 114136660,
+    "denied": 0,
+    "kind": "dir"
+   },
+   {
     "name": "algermusicplayer-updater",
     "path": "C:\\Users\\lhbac\\AppData\\Local\\algermusicplayer-updater",
     "size": 106283798,
@@ -403,6 +433,13 @@
     "name": "komodo-electron-updater",
     "path": "C:\\Users\\lhbac\\AppData\\Local\\komodo-electron-updater",
     "size": 105338104,
+    "denied": 0,
+    "kind": "dir"
+   },
+   {
+    "name": "com.sgtx.dpaste",
+    "path": "C:\\Users\\lhbac\\AppData\\Local\\com.sgtx.dpaste",
+    "size": 103851430,
     "denied": 0,
     "kind": "dir"
    },
@@ -421,37 +458,23 @@
     "kind": "dir"
    },
    {
-    "name": "com.sgtx.dpaste",
-    "path": "C:\\Users\\lhbac\\AppData\\Local\\com.sgtx.dpaste",
-    "size": 98591160,
-    "denied": 0,
-    "kind": "dir"
-   },
-   {
-    "name": "notion-updater",
-    "path": "C:\\Users\\lhbac\\AppData\\Local\\notion-updater",
-    "size": 97380656,
+    "name": "com.ccswitch.desktop",
+    "path": "C:\\Users\\lhbac\\AppData\\Local\\com.ccswitch.desktop",
+    "size": 99013359,
     "denied": 0,
     "kind": "dir"
    },
    {
     "name": "com.workreview.app",
     "path": "C:\\Users\\lhbac\\AppData\\Local\\com.workreview.app",
-    "size": 97206109,
+    "size": 98302644,
     "denied": 0,
     "kind": "dir"
    },
    {
-    "name": "com.ccswitch.desktop",
-    "path": "C:\\Users\\lhbac\\AppData\\Local\\com.ccswitch.desktop",
-    "size": 95709297,
-    "denied": 0,
-    "kind": "dir"
-   },
-   {
-    "name": "com.pofl.fanqienoveldownloader",
-    "path": "C:\\Users\\lhbac\\AppData\\Local\\com.pofl.fanqienoveldownloader",
-    "size": 95115483,
+    "name": "io.github.clash-verge-rev.clash-verge-rev",
+    "path": "C:\\Users\\lhbac\\AppData\\Local\\io.github.clash-verge-rev.clash-verge-rev",
+    "size": 95142745,
     "denied": 0,
     "kind": "dir"
    },
@@ -459,6 +482,13 @@
     "name": "ms-playwright-go",
     "path": "C:\\Users\\lhbac\\AppData\\Local\\ms-playwright-go",
     "size": 94072081,
+    "denied": 0,
+    "kind": "dir"
+   },
+   {
+    "name": "CrashDumps",
+    "path": "C:\\Users\\lhbac\\AppData\\Local\\CrashDumps",
+    "size": 93330268,
     "denied": 0,
     "kind": "dir"
    },
@@ -479,14 +509,7 @@
    {
     "name": "com.zhukunpenglinyutong.ccgui",
     "path": "C:\\Users\\lhbac\\AppData\\Local\\com.zhukunpenglinyutong.ccgui",
-    "size": 90265555,
-    "denied": 0,
-    "kind": "dir"
-   },
-   {
-    "name": "io.github.clash-verge-rev.clash-verge-rev",
-    "path": "C:\\Users\\lhbac\\AppData\\Local\\io.github.clash-verge-rev.clash-verge-rev",
-    "size": 87842273,
+    "size": 89049456,
     "denied": 0,
     "kind": "dir"
    },
@@ -521,7 +544,7 @@
    {
     "name": "Zotero",
     "path": "C:\\Users\\lhbac\\AppData\\Local\\Zotero",
-    "size": 66581355,
+    "size": 68182367,
     "denied": 0,
     "kind": "dir"
    },
@@ -572,42 +595,42 @@
    {
     "name": "Tencent",
     "path": "C:\\Users\\lhbac\\AppData\\Roaming\\Tencent",
-    "size": 3454214108,
+    "size": 3883723461,
     "denied": 0,
     "kind": "dir"
    },
    {
     "name": "Trae CN",
     "path": "C:\\Users\\lhbac\\AppData\\Roaming\\Trae CN",
-    "size": 3209784990,
+    "size": 3723731812,
     "denied": 0,
     "kind": "dir"
    },
    {
     "name": "npm",
     "path": "C:\\Users\\lhbac\\AppData\\Roaming\\npm",
-    "size": 2081939290,
-    "denied": 0,
-    "kind": "dir"
-   },
-   {
-    "name": "QQEX",
-    "path": "C:\\Users\\lhbac\\AppData\\Roaming\\QQEX",
-    "size": 1328557189,
+    "size": 2771830669,
     "denied": 0,
     "kind": "dir"
    },
    {
     "name": "work-review",
     "path": "C:\\Users\\lhbac\\AppData\\Roaming\\work-review",
-    "size": 1307295730,
+    "size": 2184356577,
+    "denied": 0,
+    "kind": "dir"
+   },
+   {
+    "name": "QQEX",
+    "path": "C:\\Users\\lhbac\\AppData\\Roaming\\QQEX",
+    "size": 1331583090,
     "denied": 0,
     "kind": "dir"
    },
    {
     "name": "com.sgtx.dpaste",
     "path": "C:\\Users\\lhbac\\AppData\\Roaming\\com.sgtx.dpaste",
-    "size": 577200208,
+    "size": 1021251147,
     "denied": 0,
     "kind": "dir"
    },
@@ -621,63 +644,77 @@
    {
     "name": "Google",
     "path": "C:\\Users\\lhbac\\AppData\\Roaming\\Google",
-    "size": 488614114,
-    "denied": 0,
-    "kind": "dir"
-   },
-   {
-    "name": "QQ",
-    "path": "C:\\Users\\lhbac\\AppData\\Roaming\\QQ",
-    "size": 385494881,
+    "size": 489433277,
     "denied": 0,
     "kind": "dir"
    },
    {
     "name": "Folia",
     "path": "C:\\Users\\lhbac\\AppData\\Roaming\\Folia",
-    "size": 356793281,
+    "size": 460955363,
     "denied": 0,
     "kind": "dir"
    },
    {
-    "name": "Adobe",
-    "path": "C:\\Users\\lhbac\\AppData\\Roaming\\Adobe",
-    "size": 266289697,
+    "name": "obsidian",
+    "path": "C:\\Users\\lhbac\\AppData\\Roaming\\obsidian",
+    "size": 427358917,
+    "denied": 0,
+    "kind": "dir"
+   },
+   {
+    "name": "QQ",
+    "path": "C:\\Users\\lhbac\\AppData\\Roaming\\QQ",
+    "size": 420540827,
     "denied": 0,
     "kind": "dir"
    },
    {
     "name": "Codex",
     "path": "C:\\Users\\lhbac\\AppData\\Roaming\\Codex",
-    "size": 247863193,
+    "size": 380287410,
     "denied": 0,
     "kind": "dir"
    },
    {
-    "name": "io.github.clash-verge-rev.clash-verge-rev",
-    "path": "C:\\Users\\lhbac\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev",
-    "size": 213599210,
+    "name": "Adobe",
+    "path": "C:\\Users\\lhbac\\AppData\\Roaming\\Adobe",
+    "size": 263857124,
     "denied": 0,
     "kind": "dir"
    },
    {
     "name": "aDrive",
     "path": "C:\\Users\\lhbac\\AppData\\Roaming\\aDrive",
-    "size": 186061275,
+    "size": 186389473,
     "denied": 0,
     "kind": "dir"
    },
    {
     "name": "com.adobe.dunamis",
     "path": "C:\\Users\\lhbac\\AppData\\Roaming\\com.adobe.dunamis",
-    "size": 179832197,
+    "size": 184029760,
+    "denied": 0,
+    "kind": "dir"
+   },
+   {
+    "name": "io.github.clash-verge-rev.clash-verge-rev",
+    "path": "C:\\Users\\lhbac\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev",
+    "size": 156253098,
     "denied": 0,
     "kind": "dir"
    },
    {
     "name": "Nutstore",
     "path": "C:\\Users\\lhbac\\AppData\\Roaming\\Nutstore",
-    "size": 139905214,
+    "size": 141522719,
+    "denied": 0,
+    "kind": "dir"
+   },
+   {
+    "name": "Microsoft",
+    "path": "C:\\Users\\lhbac\\AppData\\Roaming\\Microsoft",
+    "size": 88539976,
     "denied": 0,
     "kind": "dir"
    },
@@ -696,23 +733,9 @@
     "kind": "dir"
    },
    {
-    "name": "obsidian",
-    "path": "C:\\Users\\lhbac\\AppData\\Roaming\\obsidian",
-    "size": 74831941,
-    "denied": 0,
-    "kind": "dir"
-   },
-   {
     "name": "NutstoreClient",
     "path": "C:\\Users\\lhbac\\AppData\\Roaming\\NutstoreClient",
     "size": 70218604,
-    "denied": 0,
-    "kind": "dir"
-   },
-   {
-    "name": "Microsoft",
-    "path": "C:\\Users\\lhbac\\AppData\\Roaming\\Microsoft",
-    "size": 67528262,
     "denied": 0,
     "kind": "dir"
    },
@@ -726,7 +749,7 @@
    {
     "name": "calibre",
     "path": "C:\\Users\\lhbac\\AppData\\Roaming\\calibre",
-    "size": 60773095,
+    "size": 60772614,
     "denied": 0,
     "kind": "dir"
    },
@@ -742,8 +765,8 @@
    {
     "name": "Temp",
     "path": "C:\\Users\\lhbac\\AppData\\Local\\Temp",
-    "size": 1375021788,
-    "denied": 3,
+    "size": 175168697,
+    "denied": 7,
     "kind": "dir"
    }
   ],
@@ -766,7 +789,7 @@
    {
     "name": "NVIDIA Corporation",
     "path": "C:\\Program Files\\NVIDIA Corporation",
-    "size": 1164581276,
+    "size": 1199997195,
     "denied": 0,
     "kind": "dir"
    },
@@ -780,14 +803,14 @@
    {
     "name": "Microsoft OneDrive",
     "path": "C:\\Program Files\\Microsoft OneDrive",
-    "size": 749525709,
+    "size": 659103770,
     "denied": 0,
     "kind": "dir"
    },
    {
     "name": "Google",
     "path": "C:\\Program Files\\Google",
-    "size": 538643304,
+    "size": 552441910,
     "denied": 0,
     "kind": "dir"
    },
@@ -820,17 +843,17 @@
     "kind": "dir"
    },
    {
+    "name": "Zotero",
+    "path": "C:\\Program Files\\Zotero",
+    "size": 253129607,
+    "denied": 0,
+    "kind": "dir"
+   },
+   {
     "name": "Windows Defender Advanced Threat Protection",
     "path": "C:\\Program Files\\Windows Defender Advanced Threat Protection",
     "size": 242083297,
     "denied": 1,
-    "kind": "dir"
-   },
-   {
-    "name": "Zotero",
-    "path": "C:\\Program Files\\Zotero",
-    "size": 238419913,
-    "denied": 0,
     "kind": "dir"
    },
    {
@@ -850,7 +873,7 @@
    {
     "name": "HPPrintScanDoctor",
     "path": "C:\\Program Files\\HPPrintScanDoctor",
-    "size": 118388811,
+    "size": 119691843,
     "denied": 0,
     "kind": "dir"
    },
@@ -887,7 +910,7 @@
    {
     "name": "Common Files",
     "path": "C:\\Program Files (x86)\\Common Files",
-    "size": 1079414751,
+    "size": 1079077257,
     "denied": 0,
     "kind": "dir"
    },
@@ -901,14 +924,14 @@
    {
     "name": "NVIDIA Corporation",
     "path": "C:\\Program Files (x86)\\NVIDIA Corporation",
-    "size": 642703043,
+    "size": 642704579,
     "denied": 0,
     "kind": "dir"
    },
    {
     "name": "Google",
     "path": "C:\\Program Files (x86)\\Google",
-    "size": 572257753,
+    "size": 582584997,
     "denied": 0,
     "kind": "dir"
    },
@@ -925,13 +948,20 @@
     "size": 59041363,
     "denied": 0,
     "kind": "dir"
+   },
+   {
+    "name": "cloudflared",
+    "path": "C:\\Program Files (x86)\\cloudflared",
+    "size": 55470800,
+    "denied": 0,
+    "kind": "dir"
    }
   ],
   "programdata": [
    {
     "name": "NVIDIA Corporation",
     "path": "C:\\ProgramData\\NVIDIA Corporation",
-    "size": 5350461811,
+    "size": 4424861867,
     "denied": 2,
     "kind": "dir"
    },
@@ -945,7 +975,7 @@
    {
     "name": "NVIDIA",
     "path": "C:\\ProgramData\\NVIDIA",
-    "size": 1329039461,
+    "size": 1334434031,
     "denied": 0,
     "kind": "dir"
    },
@@ -959,8 +989,8 @@
    {
     "name": "Microsoft",
     "path": "C:\\ProgramData\\Microsoft",
-    "size": 922912901,
-    "denied": 342,
+    "size": 926746521,
+    "denied": 279,
     "kind": "dir"
    },
    {
@@ -987,14 +1017,14 @@
    {
     "name": "Huorong",
     "path": "C:\\ProgramData\\Huorong",
-    "size": 170487018,
+    "size": 171011037,
     "denied": 0,
     "kind": "dir"
    },
    {
     "name": "USOShared",
     "path": "C:\\ProgramData\\USOShared",
-    "size": 140636160,
+    "size": 106442752,
     "denied": 0,
     "kind": "dir"
    },
@@ -1010,21 +1040,21 @@
    {
     "name": "Users",
     "path": "C:\\Users",
-    "size": 99949729892,
-    "denied": 6,
+    "size": 77009358896,
+    "denied": 10,
     "kind": "dir"
    },
    {
     "name": "Windows",
     "path": "C:\\Windows",
-    "size": 30815115361,
+    "size": 31299285024,
     "denied": 47,
     "kind": "dir"
    },
    {
     "name": "pagefile.sys",
     "path": "C:\\pagefile.sys",
-    "size": 26843545600,
+    "size": 28991029248,
     "denied": 0,
     "kind": "file"
    },
@@ -1038,29 +1068,22 @@
    {
     "name": "Program Files",
     "path": "C:\\Program Files",
-    "size": 13346569266,
+    "size": 13321374578,
     "denied": 3,
     "kind": "dir"
    },
    {
     "name": "ProgramData",
     "path": "C:\\ProgramData",
-    "size": 12181006163,
-    "denied": 354,
+    "size": 11222897799,
+    "denied": 291,
     "kind": "dir"
    },
    {
     "name": "Program Files (x86)",
     "path": "C:\\Program Files (x86)",
-    "size": 7947593394,
+    "size": 8013059782,
     "denied": 0,
-    "kind": "dir"
-   },
-   {
-    "name": "$Recycle.Bin",
-    "path": "C:\\$Recycle.Bin",
-    "size": 4766641151,
-    "denied": 14,
     "kind": "dir"
    },
    {
@@ -1073,8 +1096,15 @@
    {
     "name": "AvantageSystem",
     "path": "C:\\AvantageSystem",
-    "size": 125044696,
+    "size": 123620146,
     "denied": 0,
+    "kind": "dir"
+   },
+   {
+    "name": "$Recycle.Bin",
+    "path": "C:\\$Recycle.Bin",
+    "size": 104245922,
+    "denied": 1,
     "kind": "dir"
    },
    {
@@ -1087,30 +1117,23 @@
   ],
   "dev_caches": [
    {
-    "name": "uv",
-    "path": "C:\\Users\\lhbac\\AppData\\Local\\uv",
-    "size": 14167156704,
-    "denied": 0,
-    "kind": "dir"
-   },
-   {
-    "name": "npm-cache",
-    "path": "C:\\Users\\lhbac\\AppData\\Local\\npm-cache",
-    "size": 3988092437,
-    "denied": 0,
-    "kind": "dir"
-   },
-   {
     "name": ".cache",
     "path": "C:\\Users\\lhbac\\.cache",
-    "size": 1928047957,
+    "size": 2648948622,
     "denied": 0,
     "kind": "dir"
    },
    {
     "name": "Cache",
     "path": "C:\\Users\\lhbac\\AppData\\Local\\pip\\Cache",
-    "size": 464492721,
+    "size": 582105197,
+    "denied": 0,
+    "kind": "dir"
+   },
+   {
+    "name": ".nuget",
+    "path": "C:\\Users\\lhbac\\.nuget",
+    "size": 423827409,
     "denied": 0,
     "kind": "dir"
    }

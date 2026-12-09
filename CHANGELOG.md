@@ -1,5 +1,81 @@
 # CHANGELOG
 
+## v1.1.2 — 2026-12-09
+
+管理员实跑的联调补丁。
+
+### 修复的真实缺陷
+
+1. **提权在受限宿主里直接失败**（严重）：被测环境（WorkBuddy 沙箱里的 Bash → python）调用
+   `ShellExecuteExW(verb="runas")` 返回 `ERROR_ACCESS_DENIED(5)`，于是「默认管理员」实际一直
+   降级成普通权限（`denied_total=656`）。现 `winutil.elevate()` 在 ShellExecuteExW 失败时
+   自动兜底走 `powershell Start-Process -Verb RunAs`（含等待、退出码、UAC 取消识别）。
+   实测兜底成功：`denied_total` 从 656 变成 50，`C:\ProgramData` 体积从残缺变成 12.4 GB。
+2. **提权后的日志里出现误导提示**：子进程原来拿不到 `--admin`，会打印
+   「[hint] 未指定权限，本次为普通权限」，看起来像没提权。现把含 `--admin` 的原始参数传给
+   子进程，子进程识别到已是管理员后直接继续，日志干净。
+
+### 说明
+
+- 提权链路：`ShellExecuteExW` → 失败则 `powershell Start-Process -Verb RunAs` → 都失败才降级，
+  并在 `scan.json` 写 `elevated=false`、报告顶部挂黄条。
+- 管理员模式下 `ProgramData` / `Windows\SoftwareDistribution\Download` 等系统目录的清理按钮
+  才真正生效；服务本身也要用 `server.py --admin` 起。
+
+## v1.1.1 — 2026-12-09
+
+两条小调整，都是「说出来才改、不说就是默认最好」的口径。
+
+| # | 反馈 | 处理 |
+|---|---|---|
+| 1 | 真实扫描时应该先问用哪种权限，默认最高，用户说普通才降 | `SKILL.md` 新增「开工前先问一句（必做）」：一句话确认权限并把**管理员**标为推荐；用户没特别说就按管理员跑、不追第二遍；用户已说「你自己定」也直接用管理员；只有明确说「普通权限 / 别弹 UAC」才降级。脚本同步支持 `--no-admin`（跳过 UAC），未指定权限时会打印一行 `[hint] 默认应按管理员跑` |
+| 2 | 卡片头部「复制」按钮悬在中间，应与命令块的「复制」上下对齐、放在「约 0.5 GB」下方 | `card_head` 改为右侧竖列：体积在上、复制在下（`.sum-right`），与 `code.cmd` 内 `right:8px` 的复制按钮右对齐；路径行只保留可拖选的路径文本 |
+
+## v1.1.0 — 2026-12-09
+
+按真实使用反馈修的一轮，重点是「报告里的字要能复制、按钮要真能用、要能再打开」。
+
+### 修复
+
+| # | 反馈 | 处理 |
+|---|---|---|
+| 1 | 路径选不中、复制不了；点标题只想复制文字却把卡片折叠了 | 路径/标题/清单/下探行全部 `user-select: text`；`summary` 的 click 在 capture 阶段判断选区，有选区就 `preventDefault` 不折叠；箭头与右侧体积仍是「明确的折叠开关」。另加逐条「复制」按钮（`data-copy` 委托，`navigator.clipboard` 失败时回退 `execCommand`） |
+| 2 | 本地副本（静态 HTML）没有三个按钮 | `build_html()` 增加 `helper` 参数：本地副本内嵌 `helper` 地址与 token，`file://` 页面也能 POST 到 `127.0.0.1`（服务端补 CORS + `OPTIONS` + Private Network Access 头）。服务没起时按钮为虚线态，点击直接说明「浏览器不允许网页删文件，双击 启动报告.cmd」。纯静态（无 helper）同样保留三个按钮并解释原因 |
+| 3 | 微信清理菜单已改版 | 改成 **设置 → 账号与存储 → 存储空间（右侧「管理」）**，存储位置同页 **设置 → 账号与存储 → 存储位置**；补「清理历史版本冗余聊天数据」与「3.x/4.x 硬链接导致释放量小于显示值」两个坑 |
+| 4 | 常用软件系要更细，尤其腾讯系 | 「腾讯系」一张卡拆成 微信 / 腾讯会议 / QQ·TIM / 企业微信 / WeGame / 腾讯系其他（`split` 逐产品出卡）；新增剪映细化、钉钉、WPS、迅雷、网易云音乐。新增 `breakdown` 自动下探 1–2 层，卡片里直接列「体积占在哪一层」 |
+| 5 | 应默认最高权限分析、命令也按最高权限 | 新增 `winutil.py`：`--admin` 用 `ShellExecuteExW(verb=runas)` 重跑自身并回显子进程日志；`scan/probe/server` 全部支持。提权失败自动降级并在产物写 `elevated=false`、报告顶部挂黄条。服务端在管理员下才允许 `$HOME` 之外的写操作，且仍受系统禁区限制 |
+| 6 | 跑完要一个能双击重新拉起页面的脚本 | `server.py` 每次启动生成 `启动报告.cmd`（起服务 + 刷新本地副本；已在运行则复用）；新增 `make_launcher.py` 可单独补生成 |
+
+### 新增
+
+- `scripts/winutil.py`：管理员判定、UAC 提权重跑（含等待与日志回显）、`--log` 输出落盘
+- `scripts/make_launcher.py`：生成双击启动脚本
+- `probe.py --depth N`：多层下探（默认 1 层，排查不明目录建议 `--depth 2`）
+- `server.py --export / --port / --new / --no-browser / --admin`，`GET /api/status`，`OPTIONS` 预检
+- `analysis.json` 新字段：`system.elevated`、`system.denied_total`、`summary.perm_note`、
+  每卡 `paths`（完整路径清单）、`breakdown`（下探结果）、`trash_note`、`open_label`/`open_hint`
+- `helper.json`（url/token/elevated），供 `build_report.py --from-server` 与复用实例导出
+
+### 设计取舍
+
+- **系统禁区硬拒绝**：即使管理员 + 白名单命中，盘根、`C:\Windows`、`Program Files`、
+  层级 < 3 的路径也一律拒绝写操作；唯一例外 `C:\Windows\SoftwareDistribution\Download`
+  （等价于「磁盘清理 → Windows 更新清理」）。
+- **定位放宽、删除收紧**：`/api/open` 是只读操作，不再要求路径在 `$HOME` 内，
+  于是 `ProgramData\NVIDIA...`、`Windows\Installer` 这类卡片也能「打开看看」。
+- **重复出卡在引擎层解决**：`build_yellow` 记住已被更具体规则收走的路径，
+  `Tencent/*` 的 catch-all 不再重复产出 `xwechat` / `WeMeet`。
+- **`启动报告.cmd` 正文保持 ASCII**：`chcp 65001` 之外不写中文 echo，避免控制台代码页差异导致乱码。
+
+### 验证
+
+- `analyze.py`：历史 scan.json → 绿灯 8 / 黄灯 19 / 红灯 2，腾讯系三卡各带 breakdown
+- 无头 Edge：路径 `user-select: text`；选字后点击不展开、普通点击展开、复制按钮不折叠、
+  箭头点击折叠；虚线按钮点击弹出原因 toast
+- `file://` → `127.0.0.1` 的 `fetch` 经 CORS 预检成功（`/api/status` 200），
+  黄灯直删仍 403
+- 双击脚本：冷启动起服务并导出带 helper 的副本身；二次运行识别「已在运行」并刷新副本
+
 ## v1.0.0 — 2026-11-03
 
 ### 背景

@@ -45,6 +45,40 @@
 | `ProgramData\NVIDIA Corporation\NVIDIA app\UpdateFramework` | 驱动更新包 | 🟡 需管理员 |
 | `AppData\Roaming\<编辑器>\CachedExtensionVSIXs` | 扩展安装包副本 | 绿灯 |
 
+## 3.1 腾讯系目录布局（逐产品）
+
+腾讯的产品全都往 `AppData\Roaming\Tencent` 里塞东西，但**真正的数据大头常在别处**，
+所以必须按产品拆开看，不能一张「腾讯系 3.6 GB」糊过去。
+
+| 产品 | 数据/缓存位置 | 体积大头 | 官方入口 |
+|---|---|---|---|
+| 微信 4.x | `Documents\xwechat_files`（聊天库与附件）、`AppData\Roaming\Tencent\xwechat`（登录态/插件/日志） | `msg\`（图片视频文件）、`db_storage` | 设置 → 账号与存储 → 存储空间（右侧「管理」）；存储位置也在同一页 |
+| 微信 3.x（遗留） | `Documents\WeChat Files\<wxid>\FileStorage` | `Video`、`Image`、`File` | 4.x 的「清理历史版本冗余聊天数据」 |
+| 腾讯会议 | `AppData\Roaming\Tencent\WeMeet`、`Documents\WeMeet` | `Global\Data`、录制文件 | 设置 → 录制与存储 → 清理缓存 |
+| QQ / TIM（NT 版） | `Documents\Tencent Files\<QQ号>`、`AppData\Roaming\Tencent\QQ`、`QQNT`、`QQEX` | `Image`、`Video`、`FileRecv` | 设置 → 通用 → 存储管理 |
+| 企业微信 | `AppData\Roaming\Tencent\WXWork`、`Documents\WXWork` | 聊天附件、文档缓存 | 设置 → 通用 → 存储空间 |
+| WeGame | `AppData\Roaming\Tencent\WeGame`、`WGLogin`、安装目录 | 下载缓存、安装包 | 设置 → 下载/存储 → 清理下载缓存 |
+| 微信开发者工具 | `AppData\Local\微信开发者工具`、`AppData\Roaming\微信开发者工具` | 项目缓存、模拟器数据 | 工具内「清除缓存」 |
+
+微信 4.x 的三个易错点（文案里必须体现）：
+
+1. 菜单已改版：**设置 → 账号与存储 → 存储空间**（旧文案「设置 → 通用 → 存储空间」已过期）。
+   存储位置同样是 **设置 → 账号与存储 → 存储位置**。
+2. 3.x 与 4.x 目录可能并存；同分区升级时附件是**硬链接**共享，删旧目录释放的空间
+   小于文件管理器显示的大小，不要在文案里承诺具体释放量。
+3. `xwechat_files` 根目录绝不能手删（聊天库在里面）；能清的是「缓存」，能挑的是
+   会话里的大文件。
+
+## 3.2 其他常见软件系
+
+| 软件 | 目录 | 可清部分 | 官方入口 |
+|---|---|---|---|
+| 剪映 | `AppData\Local\JianyingPro` | 预览/代理缓存（`User Data` 里的 cache） | 设置 → 缓存管理 |
+| 钉钉 | `AppData\Roaming\DingTalk`、`AppData\Local\DingTalk` | Cache / Temp / log | 设置 → 通用 → 存储空间 |
+| WPS | `AppData\Roaming\kingsoft\office6` | 备份中心的旧版本 | 设置 → 备份中心 |
+| 迅雷 | `AppData\Roaming\Thunder Network` | 下载缓存、任务记录 | 设置 → 下载目录 / 基本设置 |
+| 网易云音乐 | `AppData\Local\Netease\CloudMusic` | `Cache`（下载的歌曲不要动） | 设置 → 下载设置 → 清理缓存 |
+
 ## 4. 判断口径
 
 - **绿灯只放「删掉会自动重建」的东西**：缓存、临时文件、安装包残留。判断句：
@@ -64,3 +98,14 @@
 - `powercfg /h off` 会同时关掉快速启动与休眠，回收的体积约等于物理内存。
 - 迁移大文件优先迁到非系统盘（`scan.py` 的 `system.disks` 里能看到各盘剩余量）。
 - 中文卷标/路径：扫描与报告全程 UTF-8，不要用 PowerShell 的 `>` 重定向去中转 JSON。
+
+## 6. 权限与读不到的部分
+
+- **默认提权**：`scan.py --admin` / `probe.py --admin` / `server.py --admin`。
+  非管理员时 `C:\Windows\Temp`、`C:\Windows\System32\config`、部分 `ProgramData` 子目录
+  （NVIDIA、Adobe 的模型与安装包）读不到，`denied_total` 会累加，报告顶部会挂提示。
+- UAC 被取消不是错误：脚本降级继续，`scan.json` 里 `elevated=false`。这时体积偏小是
+  **已知偏差**，要在摘要里讲清楚，不要拿它和磁盘「已用」硬对齐。
+- 管理员权限只影响「能不能读」和「能不能删系统目录」，不改判断口径：红灯仍然不给删除按钮。
+- 服务端写操作的系统禁区（盘根、`C:\Windows`、`Program Files`、层级 < 3）不可绕过；
+  唯一例外是 `C:\Windows\SoftwareDistribution\Download`（等于「磁盘清理 → Windows 更新清理」）。
