@@ -13,6 +13,7 @@
 | 改服务端与安全策略 | `./skill/scripts/server.py` |
 | `analysis.json` 字段规范 | `./skill/references/analysis-schema.md` |
 | Windows 目录归属 / 腾讯系布局 / 提权约束 | `./skill/references/windows.md` |
+| 重拍 / 对比报告的视觉方案 | `./design_lab/`（`build.py` 出稿，`shots.py` 按固定角度截图） |
 | 变更历史 | `./CHANGELOG.md` |
 
 ## 硬约束
@@ -34,6 +35,27 @@
   `SKILL.md` 与 `references/analysis-schema.md` 的说明。
 - **token 落盘是有意为之**：`helper.json` 与导出的本地副本都含 token，用于让 `file://`
   页面调用 127.0.0.1 服务；对外分享只能用不带 helper 的纯静态报告。
+
+## 设计稿工作流（`design_lab/`）
+
+报告视觉方案的试验场，与 `skill/` 解耦：`prep.py` 把 `examples/analysis.sample.json`
+归一化成共用数据，每套模板一个 `v*.py`（`build(d) -> 完整 HTML`），`build.py` 汇总出口。
+历史方案 A 极简浅色 / B 工程终端 / C 三栏工作台 / D 编辑排版；**当前主推 E**
+（`v5_studio.py`：C 的分栏结构 + D 的环形图 + 暖纸色 + 放大字号）。
+
+- 出稿：`cd design_lab && python build.py` → `out/*.html` 与对比页 `out/index.html`
+- 截图：`python shots.py v5_studio.html <tag>`（固定 5 个角度：1512 总览 / 1512 详情 /
+  1920 / 834 / 390，另可加手机端详情）
+- 自检：`python probe.py <html> <out>` 量横向溢出与元素矩形；
+  `python selftest.py <html> <out> v3` 模拟筛选 / 搜索 / 面板切换并断言
+
+- **窄屏截图必须走 `shots.py`**：Edge 无头窗口有最小宽度（给 390 实际得到 468 视口），
+  直接 `--window-size` 拍出来是被裁切的大视口；`shots.py` 用定宽 iframe + 品红边框
+  定位后裁剪缩放绕开这个坑。
+- **改完 DOM 必须验标签平衡**：一个多余的 `</div>` 会让后面的 pane 全部掉出容器，
+  整页看起来「空白」，且构建不报错、很难一眼发现。
+- **数字口径要闭合**：可释放 50.3 = 绿 14.4 + 琥珀 35.9；红灯 3.9 不计入，界面上必须写明
+  「不计入此数」，否则用户拿计算器一算就对不上。
 
 ## 验证口径
 
